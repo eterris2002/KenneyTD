@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3078f3895a6d4f34983d030ef9d770da, type: 3}
+  m_Name: PRS_KenneyDirt
+  m_EditorClassIdentifier: Assembly-CSharp::PathRuleSet
+  straight:
+    prefab: {fileID: 3562721099655496237, guid: 2d956c3a8a5b0744b93244c04f03f8f5, type: 3}
+    baseYawOffset: 0
+  corner:
+    prefab: {fileID: 3562721099655496237, guid: 49698ad636b91ef46a6fc8727a52c088, type: 3}
+    baseYawOffset: 90
+  endCap:
+    prefab: {fileID: 0}
+    baseYawOffset: 0
+  tJunction:
+    prefab: {fileID: 0}
+    baseYawOffset: 0
+  crossroads:
+    prefab: {fileID: 0}
+    baseYawOffset: 0

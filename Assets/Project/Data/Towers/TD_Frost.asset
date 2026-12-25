@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491a71eaa6d8e094a81bf95c369425e3, type: 3}
+  m_Name: TD_Frost
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  towerName: Frost
+  prefab: {fileID: 7455960150075735915, guid: 0f25b9228803c1b46a397bce7fe547ad, type: 3}
+  buildCost: 65
+  range: 3.5
+  fireRate: 1.2
+  damage: 4
+  defaultTargeting: 0
+  projectilePrefab: {fileID: 7007473551907813607, guid: 7468f0a882c2e69428ba44730bb7d45e, type: 3}
+  projectileSpeed: 15
+  nextUpgrade: {fileID: 0}
+  splashRadius: 0
+  slowPercent: 0.3
+  slowDuration: 1
