@@ -37,14 +37,19 @@ public class Enemy : MonoBehaviour
 
     public void ApplySlow(float slowPercent, float duration)
     {
-        Mover.ApplySlow(slowPercent, duration);
+        float effectiveSlow = slowPercent * (1f - Data.slowResistance);
+        if (effectiveSlow > 0f)
+        {
+            Mover.ApplySlow(effectiveSlow, duration);
+        }
     }
 
     public void TakeDamage(float amount)
     {
         if (CurrentHealth <= 0f) return;
 
-        CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        float mitigatedDamage = Mathf.Max(1f, amount - Data.armor);
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - mitigatedDamage);
         OnHealthChanged?.Invoke(CurrentHealth, Data.maxHealth);
 
         if (CurrentHealth <= 0f)

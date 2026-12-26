@@ -19,6 +19,10 @@ public class EconomyManager : MonoBehaviour
             return;
         }
         Instance = this;
+        if (LevelSession.SelectedLevel != null)
+        {
+            startingGold = LevelSession.SelectedLevel.startingGold;
+        }
         CurrentGold = startingGold;
     }
 

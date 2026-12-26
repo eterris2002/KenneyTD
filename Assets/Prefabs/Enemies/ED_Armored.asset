@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34bedd38c6d64404094c369dfee92ebe, type: 3}
+  m_Name: ED_Armored
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Armored Enemy
+  prefab: {fileID: 2895716002123973806, guid: 11984f3e67ffaec4d9fd761e88e38460, type: 3}
+  maxHealth: 110
+  moveSpeed: 1.3
+  goldReward: 22
+  lifePenalty: 2
+  armor: 4
+  slowResistance: 0.15

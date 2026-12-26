@@ -19,6 +19,8 @@ public class HUDController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI endTitleText;
     [SerializeField] private Button restartButton;
 
+    [SerializeField] private Button mainMenuButton;
+
     private void Start()
     {
         if (endPanel != null) endPanel.SetActive(false);
@@ -47,6 +49,9 @@ public class HUDController : MonoBehaviour
 
         if (restartButton != null)
             restartButton.onClick.AddListener(() => GameManager.Instance?.RestartLevel());
+
+        if (mainMenuButton != null)
+            mainMenuButton.onClick.AddListener(() => GameManager.Instance?.ReturnToMainMenu());    
 
         RefreshSpeedLabel();
     }

@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Basic Enemy
   prefab: {fileID: 2895716002123973806, guid: f4c128bd38d2aa342be47e58a6cefad0, type: 3}
-  maxHealth: 20
-  moveSpeed: 2.5
+  maxHealth: 45
+  moveSpeed: 2
   goldReward: 10
   lifePenalty: 1
+  armor: 0
+  slowResistance: 0

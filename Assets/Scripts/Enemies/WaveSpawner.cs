@@ -4,31 +4,35 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
-    [SerializeField] private WaypointPath path;
+    [Header("References")]
+    [SerializeField] private WaypointPath waypointPath;
     [SerializeField] private WaveData[] waves;
-    [SerializeField] private bool autoStartFirstWave = true;
+
+    public int TotalWaves => waves != null ? waves.Length : 0;
+    public bool IsSpawning => _isSpawning;
 
     public event Action<int> OnWaveStarted;
     public event Action<Enemy> OnEnemySpawned;
     public event Action OnAllWavesSpawned;
 
-    public int TotalWaves => waves != null ? waves.Length : 0;
-    public bool IsSpawning => _isSpawning;
-
     private int _currentWaveIndex;
     private bool _isSpawning;
 
-    private void Start()
+    private void Awake()
+{
+    if (LevelSession.SelectedLevel != null &&
+        LevelSession.SelectedLevel.waves != null &&
+        LevelSession.SelectedLevel.waves.Length > 0)
     {
-        if (autoStartFirstWave && waves.Length > 0)
-        {
-            StartNextWave();
-        }
+        waves = LevelSession.SelectedLevel.waves;
     }
+}
 
     public void StartNextWave()
     {
-        if (_isSpawning || _currentWaveIndex >= waves.Length) return;
+        if (_isSpawning || waves == null || _currentWaveIndex >= waves.Length)
+            return;
+
         StartCoroutine(SpawnWaveRoutine(waves[_currentWaveIndex], _currentWaveIndex));
         _currentWaveIndex++;
     }
@@ -38,18 +42,29 @@ public class WaveSpawner : MonoBehaviour
         _isSpawning = true;
         OnWaveStarted?.Invoke(waveIndex);
 
-        foreach (WaveData.SpawnGroup group in wave.groups)
+        if (wave != null && wave.groups != null)
         {
-            for (int i = 0; i < group.count; i++)
+            foreach (WaveGroup group in wave.groups)
             {
-                SpawnEnemy(group.enemy);
-                yield return new WaitForSeconds(group.spawnInterval);
-            }
+                if (group.delayBeforeGroup > 0f)
+                    yield return new WaitForSeconds(group.delayBeforeGroup);
 
-            if (group.delayAfterGroup > 0f)
-            {
-                yield return new WaitForSeconds(group.delayAfterGroup);
+                if (group.enemyData == null || group.enemyData.prefab == null)
+                    continue;
+
+                for (int i = 0; i < group.count; i++)
+                {
+                    SpawnEnemy(group.enemyData);
+
+                    if (i < group.count - 1)
+                        yield return new WaitForSeconds(group.spawnInterval);
+                }
             }
+        }
+
+        if (wave != null && wave.waveClearBonus > 0 && EconomyManager.Instance != null)
+        {
+            EconomyManager.Instance.AddGold(wave.waveClearBonus);
         }
 
         _isSpawning = false;
@@ -62,11 +77,17 @@ public class WaveSpawner : MonoBehaviour
 
     private void SpawnEnemy(EnemyData data)
     {
-        if (data == null || data.prefab == null) return;
+        Vector3 spawnPos = waypointPath != null ? waypointPath.GetWaypointPosition(0) : Vector3.zero;
+        Enemy enemy = Instantiate(data.prefab, spawnPos, Quaternion.identity);
+        enemy.Initialize(data, waypointPath);
 
-        Enemy enemy = Instantiate(data.prefab, path.GetWaypointPosition(0), Quaternion.identity);
-        enemy.Initialize(data, path);
-        enemy.OnReachedEnd += e => Debug.Log($"{e.Data.enemyName} leaked! (-{e.Data.lifePenalty} lives)");
+        enemy.OnDeath += HandleEnemyDeath;
         OnEnemySpawned?.Invoke(enemy);
+    }
+
+    private void HandleEnemyDeath(Enemy enemy)
+    {
+        enemy.OnDeath -= HandleEnemyDeath;
+        EconomyManager.Instance?.AddGold(enemy.Data.goldReward);
     }
 }

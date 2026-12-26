@@ -30,6 +30,9 @@ public class RTSCameraController : MonoBehaviour
     [SerializeField] private float damping = 12f;
     [SerializeField] private Vector2 boundsMin = new(-2f, -2f);
     [SerializeField] private Vector2 boundsMax = new(14f, 10f);
+    [SerializeField] private GridManager gridManager;
+    [SerializeField] private bool autoBoundsFromGrid = true;
+    [SerializeField] private float boundsPadding = 2.5f;
 
     private Vector3 _targetPosition;
     private float _targetYaw;
@@ -56,6 +59,34 @@ public class RTSCameraController : MonoBehaviour
         _defaultZoom = _targetZoom;
 
         SnapToTargets();
+    }
+
+    private void Start()
+    {
+        if (autoBoundsFromGrid)
+        {
+            ApplyGridBounds();
+        }
+    }
+
+    public void ApplyGridBounds()
+    {
+        if (gridManager == null)
+            gridManager = FindAnyObjectByType<GridManager>();
+
+        if (gridManager == null) return;
+
+        gridManager.GetWorldBounds(out Vector2 min, out Vector2 max);
+
+        boundsMin = min - Vector2.one * boundsPadding;
+        boundsMax = max + Vector2.one * boundsPadding;
+
+        // Center the camera rig over the loaded level
+        Vector2 center = (min + max) * 0.5f;
+        Vector3 centeredPos = new(center.x, transform.position.y, center.y);
+        transform.position = centeredPos;
+
+        _targetPosition = centeredPos;
     }
 
     private void LateUpdate()

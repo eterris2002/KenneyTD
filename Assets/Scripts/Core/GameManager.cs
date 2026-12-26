@@ -31,6 +31,10 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        if (LevelSession.SelectedLevel != null)
+        {
+            startingLives = LevelSession.SelectedLevel.startingLives;
+        }
         CurrentLives = startingLives;
         Time.timeScale = 1f;
     }
@@ -116,6 +120,10 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
         Time.timeScale = 0f;
         OnGameOver?.Invoke(victory);
+        if (victory && LevelSession.SelectedLevel != null)
+        {
+            LevelSession.MarkCompleted(LevelSession.SelectedLevel);
+        }
     }
 
     public void ToggleGameSpeed()
@@ -137,5 +145,11 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 }
